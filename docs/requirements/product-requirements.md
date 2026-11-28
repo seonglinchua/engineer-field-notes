@@ -41,4 +41,4 @@ The dashboard displays the preparation schedule, a published lesson recommendati
 
 Subjects Started and Lessons Completed show counts from browser-local lesson records. Opening a published lesson records a start, and choosing Mark complete records completion. Review Items Due and Weekly Study Time show “Not tracked” until their data sources exist. Domain mastery supports Not Started, Learning, Practicing, and Interview Ready when assessment evidence is available. With no evidence, mastery and readiness show “Not assessed.” Lesson completion, knowledge retention, and interview readiness require separate sources.
 
-The header provides a keyboard-operable Dark mode toggle. The first visit uses the browser's color preference. An explicit choice is saved in the current browser and applies across the app.
+The header provides a keyboard-operable theme button that names the mode it switches to. The first visit uses the browser's color preference. An explicit choice is saved in the current browser and applies across the app.

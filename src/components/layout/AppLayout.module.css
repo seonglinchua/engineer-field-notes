@@ -121,7 +121,7 @@
   cursor: pointer;
 }
 
-.themeToggle[aria-pressed='true'] {
+.themeToggle:hover {
   background: var(--color-panel);
   border-color: var(--color-accent);
   color: var(--color-accent);

@@ -16,6 +16,7 @@ function readTheme(): Theme {
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState(readTheme)
+  const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
   useLayoutEffect(() => {
     const root = document.documentElement
@@ -25,18 +26,17 @@ export function ThemeToggle() {
   }, [theme])
 
   function toggle() {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
+    setTheme(nextTheme)
     try {
-      window.localStorage.setItem(preferenceKey, next)
+      window.localStorage.setItem(preferenceKey, nextTheme)
     } catch {
       // Keep the selection in memory when persistence is blocked.
     }
   }
 
   return (
-    <button className={styles.themeToggle} type="button" aria-pressed={theme === 'dark'} onClick={toggle}>
-      Dark mode
+    <button className={styles.themeToggle} type="button" onClick={toggle}>
+      {nextTheme === 'dark' ? 'Switch to dark mode' : 'Switch to light mode'}
     </button>
   )
 }
