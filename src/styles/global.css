@@ -1,0 +1,35 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 1rem/1.6 var(--font-body);
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2 { font-size: 1.5rem; }
+
+p {
+  max-width: var(--measure);
+  margin: var(--space-md) 0 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}

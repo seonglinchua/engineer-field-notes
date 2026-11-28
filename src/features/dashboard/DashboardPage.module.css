@@ -1,0 +1,99 @@
+.dashboard { overflow-wrap: anywhere; }
+
+.section {
+  margin-block-start: var(--space-xl);
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--border-thin);
+}
+
+.lede {
+  font: clamp(1.25rem, 3vw, 1.625rem)/1.35 var(--font-editorial);
+}
+
+.section h3 {
+  margin: var(--space-md) 0 0;
+  font: 1.375rem/1.3 var(--font-editorial);
+}
+
+.section h4 { margin: var(--space-md) 0 0; }
+
+.details, .cards {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+}
+
+.details dt, .cards dt { font-weight: 650; }
+
+.details dd, .cards dd {
+  margin-inline-start: 0;
+  color: var(--color-muted);
+}
+
+.cards > div, .mission {
+  padding: var(--space-md);
+  border: var(--border-thin);
+}
+
+.mission {
+  margin-block-start: var(--space-md);
+  background: var(--color-panel);
+  border-inline-start: 2px solid var(--color-accent);
+}
+
+.mission > :first-child { margin-block-start: 0; }
+
+.status {
+  color: var(--color-accent);
+  font-size: var(--font-small);
+  font-weight: 650;
+}
+
+.items, .roadmap {
+  padding-inline-start: var(--space-lg);
+  margin-block-start: var(--space-sm);
+}
+
+.items li + li, .roadmap li + li { margin-block-start: var(--space-xs); }
+.roadmap li { break-inside: avoid; }
+
+.action {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-accent);
+  font-weight: 650;
+}
+
+.dateForm { margin-block-start: var(--space-md); }
+.dateForm label { display: block; margin-block-end: var(--space-xs); font-weight: 650; }
+
+.dateForm label + div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.dateForm input, .dateForm button {
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font: inherit;
+}
+
+.dateForm button { cursor: pointer; }
+
+.dateForm [role='status']:not(:empty) {
+  margin-block-start: var(--space-xs);
+  color: var(--color-muted);
+}
+
+@media (--desktop) {
+  .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  .roadmap { columns: 2; column-gap: var(--space-xl); }
+}
