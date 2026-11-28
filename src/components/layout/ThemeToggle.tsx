@@ -17,6 +17,7 @@ function readTheme(): Theme {
 export function ThemeToggle() {
   const [theme, setTheme] = useState(readTheme)
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
+  const label = `Switch to ${nextTheme} mode`
 
   useLayoutEffect(() => {
     const root = document.documentElement
@@ -35,8 +36,18 @@ export function ThemeToggle() {
   }
 
   return (
-    <button className={styles.themeToggle} type="button" onClick={toggle}>
-      {nextTheme === 'dark' ? 'Switch to dark mode' : 'Switch to light mode'}
+    <button className={styles.themeToggle} type="button" aria-label={label} title={label} onClick={toggle}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"
+        fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        {nextTheme === 'dark' ? (
+          <path d="M20.8 14.2A8.6 8.6 0 0 1 9.8 3.2a8.6 8.6 0 1 0 11 11Z" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19" />
+          </>
+        )}
+      </svg>
     </button>
   )
 }
