@@ -105,3 +105,28 @@ it.each([
   fireEvent.click(screen.getByRole('link', { name: 'Browse the curriculum' }))
   expect(await screen.findByRole('heading', { level: 1, name: 'Learn' })).toBeVisible()
 })
+
+it('finds a published lesson from Learn and exposes domain and subject breadcrumbs', async () => {
+  renderApp('/learn')
+  const search = screen.getByRole('searchbox', { name: 'Search Learn' })
+  fireEvent.change(search, { target: { value: '  LINQ   deferred  ' } })
+
+  const results = await screen.findByRole('region', { name: 'Search results' })
+  expect(screen.queryByRole('heading', { name: 'Engineering domains' })).toBeNull()
+  fireEvent.click(within(results).getByRole('link', { name: 'Deferred LINQ Execution and Materialization' }))
+  expect(await screen.findByRole('heading', { level: 1, name: 'Deferred LINQ Execution and Materialization' })).toBeVisible()
+  const breadcrumb = within(screen.getByRole('navigation', { name: 'Breadcrumb' }))
+  expect(breadcrumb.getByRole('link', { name: 'C# and .NET Engineering' })).toHaveAttribute('href', '/learn/domains/dotnet')
+  expect(breadcrumb.getByRole('link', { name: 'Advanced C#' })).toHaveAttribute('href', '/learn/subjects/advanced-csharp')
+})
+
+it('restores a search from its URL and clears an empty result back to browsing', async () => {
+  renderApp('/learn?q=does-not-exist')
+  const search = screen.getByRole('searchbox', { name: 'Search Learn' })
+  expect(search).toHaveValue('does-not-exist')
+  expect(screen.getByRole('status')).toHaveTextContent(/No matches/)
+  fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
+  expect(search).toHaveFocus()
+  expect(search).toHaveValue('')
+  expect(await screen.findByRole('heading', { name: 'Engineering domains' })).toBeVisible()
+})

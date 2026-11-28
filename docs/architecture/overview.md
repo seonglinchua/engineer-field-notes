@@ -53,3 +53,5 @@ The standard build uses browser-history routing. The GitHub Pages workflow tests
 Below 40rem, the primary navigation opens from a labeled Menu button and closes when a link is selected or Escape is pressed. Links are always visible in a single row from 40rem and in a sidebar from 48rem. The sidebar navigation stays available while long lessons scroll. Links keep a 44 CSS pixel minimum height, and route changes preserve the app's keyboard focus behavior.
 
 Dashboard and Learn use shared button and status styles. The app serves Latin subsets of Source Serif 4, Inter, and JetBrains Mono locally and uses Lucide outline icons alongside navigation labels. Lesson cards show browser-local state for each current lesson version. The overall progress indicator divides tracked completions by the published lesson count.
+
+Learn search indexes domain titles, subject descriptions, and published lesson titles and summaries. Its query lives in the Learn URL so browser history and shared links can restore results. Lesson breadcrumbs link back to the subject, domain, and Learn overview.

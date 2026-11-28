@@ -5,11 +5,8 @@ import type {
   CodeExample, InterviewQuestion as Question, KnowledgeCheck as Check, LearningResource,
   Lesson, PracticalExercise as Exercise, TechnicalDiagram as Diagram,
 } from '../../../types/lesson'
+import { lessonUrl } from './lessonUrl'
 import styles from './LessonPage.module.css'
-
-export function lessonUrl(lesson: Lesson) {
-  return `/learn/subjects/${lesson.subjectId}/lessons/${lesson.id}`
-}
 
 export function LessonHeader({ lesson }: { lesson: Lesson }) {
   const { min, max } = lesson.durationMinutes

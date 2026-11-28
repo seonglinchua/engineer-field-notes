@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
+import { domains } from '../../../content/curriculum/domains'
 import { subjects } from '../../../content/curriculum/subjects'
 import { getPublishedLessons } from '../../../content/lessons'
 import type { Lesson, LessonSection } from '../../../types/lesson'
@@ -67,6 +68,7 @@ export function LessonPage() {
   const { subjectId, lessonId } = useParams()
   const { hash } = useLocation()
   const subject = subjects.find(({ id }) => id === subjectId)
+  const domain = domains.find(({ id }) => id === subject?.domainId)
   const subjectUrl = subject ? `/learn/subjects/${subject.id}` : '/learn'
   const published = subject ? getPublishedLessons(subject.id) : []
   const index = published.findIndex(({ id }) => id === lessonId)
@@ -99,6 +101,7 @@ export function LessonPage() {
     <article className={styles.article} key={lesson.id}>
       <nav aria-label="Breadcrumb" className={learnStyles.breadcrumb}>
         <Link to="/learn">Learn</Link>
+        {domain && <Link to={`/learn/domains/${domain.id}`}>{domain.title}</Link>}
         <Link to={subjectUrl}>{subject.title}</Link>
       </nav>
       <LessonHeader lesson={lesson} />

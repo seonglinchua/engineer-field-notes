@@ -1,6 +1,6 @@
 import { ArrowRight, Circle, CircleCheck, CircleDashed, Clock } from 'lucide-react'
 import { useEffect } from 'react'
-import { Link, useLocation, useParams } from 'react-router'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router'
 import { domains } from '../../content/curriculum/domains'
 import { learningLevels } from '../../content/curriculum/learningLevels'
 import { roadmap } from '../../content/curriculum/roadmap'
@@ -8,8 +8,9 @@ import { subjects } from '../../content/curriculum/subjects'
 import { getPublishedLessons, lessons } from '../../content/lessons'
 import { readLessonStatus } from '../../lib/lessonProgress'
 import controls from '../../components/ui/Controls.module.css'
-import { lessonUrl } from './lesson/LessonComponents'
+import { lessonUrl } from './lesson/lessonUrl'
 import type { EngineeringSubject } from '../../types/curriculum'
+import { CatalogSearch } from './CatalogSearch'
 import styles from './LearnPage.module.css'
 
 const subjectsById = new Map(subjects.map((subject) => [subject.id, subject]))
@@ -40,36 +41,41 @@ function CurriculumNotFound({ kind }: { kind: string }) {
 }
 
 export function LearnPage() {
+  const [searchParams] = useSearchParams()
+  const hasSearch = Boolean(searchParams.get('q')?.trim())
   const publishedCount = lessons.filter(({ status }) => status === 'published').length
   return (
     <>
       <h1>Learn</h1>
       <p>Explore {publishedCount} published lessons and {subjects.length} subjects across {domains.length} engineering domains.</p>
       <p><Link to="/learn/roadmap">{roadmap.title}</Link></p>
-      <section className={styles.section}>
-        <h2>Engineering domains</h2>
-        <ul className={styles.cards} role="list">
-          {domains.map((domain) => (
-            <li className={styles.card} key={domain.id}>
-              <h3><Link to={`/learn/domains/${domain.id}`}>{domain.title}</Link></h3>
-              <p className={styles.meta}>
-                Domain {domain.letter} · {subjects.filter((subject) => subject.domainId === domain.id).length} subjects
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className={styles.section}>
-        <h2>Learning levels</h2>
-        <dl className={styles.levels}>
-          {learningLevels.map((level) => (
-            <div key={level.id}>
-              <dt>{level.id} — {level.title}</dt>
-              <dd>{level.evidence}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <CatalogSearch />
+      {!hasSearch && <>
+        <section className={styles.section}>
+          <h2>Engineering domains</h2>
+          <ul className={styles.cards} role="list">
+            {domains.map((domain) => (
+              <li className={styles.card} key={domain.id}>
+                <h3><Link to={`/learn/domains/${domain.id}`}>{domain.title}</Link></h3>
+                <p className={styles.meta}>
+                  Domain {domain.letter} · {subjects.filter((subject) => subject.domainId === domain.id).length} subjects
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className={styles.section}>
+          <h2>Learning levels</h2>
+          <dl className={styles.levels}>
+            {learningLevels.map((level) => (
+              <div key={level.id}>
+                <dt>{level.id} — {level.title}</dt>
+                <dd>{level.evidence}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </>}
     </>
   )
 }

@@ -84,3 +84,47 @@
 
 .lessonMeta svg { flex: none; }
 .lessonCard > a { margin-block-start: auto; }
+
+.search {
+  max-width: var(--measure);
+  margin-block-start: var(--space-lg);
+}
+
+.search label { display: block; font-weight: 650; }
+
+.searchControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-xs);
+}
+
+.searchField {
+  display: flex;
+  flex: 1 1 15rem;
+  align-items: center;
+  gap: var(--space-xs);
+  min-inline-size: 0;
+  padding-inline: var(--space-sm);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+}
+
+.searchField svg { flex: none; }
+.searchField:focus-within { outline: var(--focus-ring); outline-offset: 3px; }
+
+.searchField input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: var(--space-xs) 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.search [role='status'] { margin-block-start: var(--space-xs); }
+.search [role='status']:empty { margin: 0; }
