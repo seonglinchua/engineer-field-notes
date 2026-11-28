@@ -29,6 +29,20 @@ it('moves keyboard focus to main without changing the lesson route', () => {
   expect(screen.getByRole('heading', { level: 1, name: 'Value Types vs Reference Types in C#' })).toBeVisible()
 })
 
+it('updates the mobile menu state and closes it after choosing a destination', async () => {
+  renderApp()
+  const menu = screen.getByRole('button', { name: 'Menu' })
+  expect(menu).toHaveAttribute('aria-expanded', 'false')
+  const primary = screen.getByRole('navigation', { name: 'Primary' })
+  expect(menu).toHaveAttribute('aria-controls', primary.id)
+  fireEvent.click(menu)
+  expect(menu).toHaveAttribute('aria-expanded', 'true')
+  fireEvent.click(within(primary).getByRole('link', { name: 'Learn' }))
+  expect(await screen.findByRole('heading', { level: 1, name: 'Learn' })).toBeVisible()
+  expect(menu).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.getByRole('main')).toHaveFocus()
+})
+
 it.each(['Learn', 'Practice', 'Review', 'Interview', 'Journal'])(
   'navigates to %s and moves focus to the new content',
   async (page) => {

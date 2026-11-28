@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { matchPath, NavLink, useLocation, useNavigationType } from 'react-router'
 import { ThemeToggle } from './ThemeToggle'
@@ -14,16 +14,20 @@ const navigation = [
 ]
 
 export function AppLayout({ children }: { children: ReactNode }) {
-  const { hash, pathname } = useLocation()
+  const { hash, key, pathname } = useLocation()
   const navigationType = useNavigationType()
   const previousPath = useRef(pathname)
   const main = useRef<HTMLElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const [openLocation, setOpenLocation] = useState<string | null>(null)
+  const isMenuOpen = openLocation === key
   const pageTitle = navigation.find(({ to }) => matchPath({ path: to, end: to !== '/learn' }, pathname))?.label
     ?? 'Page not found'
 
   useEffect(() => {
     document.title = `${pageTitle} | Engineer Field Notes`
     if (previousPath.current !== pathname) {
+      setOpenLocation(null)
       main.current?.focus({ preventScroll: true })
       if (!hash && navigationType !== 'POP' && window.scrollY !== 0) window.scrollTo(0, 0)
       previousPath.current = pathname
@@ -46,11 +50,34 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <ThemeToggle />
         </div>
       </header>
-      <aside className={styles.sidebar}>
-        <nav aria-label="Primary">
+      <aside className={styles.sidebar} onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !isMenuOpen || !menuButton.current?.getClientRects().length) return
+        event.preventDefault()
+        setOpenLocation(null)
+        menuButton.current.focus()
+      }}>
+        <div className={styles.menuBar}>
+          <button type="button" ref={menuButton} className={styles.menuButton}
+            aria-expanded={isMenuOpen} aria-controls="primary-navigation"
+            onClick={() => setOpenLocation(isMenuOpen ? null : key)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"
+              fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <path d={isMenuOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+            </svg>
+            Menu
+          </button>
+          <span>{pageTitle}</span>
+        </div>
+        <nav id="primary-navigation" className={styles.primaryNav} aria-label="Primary" data-open={isMenuOpen}>
           <ul className={styles.links} role="list">
             {navigation.map(({ to, label }) => (
-              <li key={to}><NavLink to={to} end={to !== '/learn'}>{label}</NavLink></li>
+              <li key={to}>
+                <NavLink to={to} end={to !== '/learn'} onClick={(event) => {
+                  if (!isMenuOpen || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+                  setOpenLocation(null)
+                  if (to === pathname) menuButton.current?.focus()
+                }}>{label}</NavLink>
+              </li>
             ))}
           </ul>
         </nav>
