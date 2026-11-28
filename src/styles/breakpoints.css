@@ -1,2 +1,2 @@
-@custom-media --wide-mobile (min-width: 40rem);
+@custom-media --phone (width < 40rem);
 @custom-media --desktop (min-width: 48rem);

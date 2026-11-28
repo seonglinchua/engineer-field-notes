@@ -7,11 +7,12 @@
 
 .header {
   grid-area: header;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md);
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+  padding: var(--space-md) clamp(1rem, 4vw, 3rem);
   border-bottom: var(--border-thin);
 }
 
@@ -19,17 +20,16 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  font: 1.125rem/1.2 var(--font-editorial);
+  font: 1.5rem/1.2 var(--font-editorial);
 }
 
 .brand svg {
   flex: none;
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
 }
 
 .subtitle {
-  display: none;
   color: var(--color-muted);
   font-size: var(--font-small);
 }
@@ -43,7 +43,7 @@
 
 .links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-xs);
   padding: 0;
   margin: 0;
@@ -98,21 +98,6 @@
 }
 
 .skipLink:focus { transform: none; }
-
-@media (--wide-mobile) {
-  .header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-xs) var(--space-lg);
-    padding: var(--space-md) clamp(1rem, 4vw, 3rem);
-  }
-
-  .brand { font-size: 1.5rem; }
-  .brand svg { inline-size: 1.5rem; block-size: 1.5rem; }
-  .subtitle { display: inline; }
-  .links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-}
 
 @media (--desktop) {
   .shell {
@@ -181,7 +166,7 @@
 }
 
 .menuBar {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
@@ -206,11 +191,19 @@
 
 .menuButton:hover { color: var(--color-accent); }
 
-.primaryNav:where([data-open='false']) { display: none; }
-.primaryNav[data-open='true'] { margin-block-start: var(--space-sm); }
+@media (--phone) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+  }
 
-@media (--wide-mobile) {
-  .menuBar { display: none; }
-  .sidebar .primaryNav { display: block; }
-  .primaryNav[data-open='true'] { margin-block-start: 0; }
+  .brand { font-size: 1.125rem; }
+  .brand svg { inline-size: 1.25rem; block-size: 1.25rem; }
+  .subtitle { display: none; }
+  .menuBar { display: flex; }
+  .primaryNav[data-open='false'] { display: none; }
+  .primaryNav[data-open='true'] { margin-block-start: var(--space-sm); }
+  .links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
