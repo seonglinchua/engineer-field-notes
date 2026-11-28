@@ -130,3 +130,17 @@ it('restores a search from its URL and clears an empty result back to browsing',
   expect(search).toHaveValue('')
   expect(await screen.findByRole('heading', { name: 'Engineering domains' })).toBeVisible()
 })
+
+it('jumps to a roadmap week and returns focus to the week picker', async () => {
+  renderApp('/learn/roadmap')
+  const picker = screen.getByRole('navigation', { name: 'Jump to a week' })
+  expect(within(picker).getAllByRole('link')).toHaveLength(16)
+  const jump = within(picker).getByRole('link', { name: 'Jump to week 12' })
+  fireEvent.click(jump)
+  const week = screen.getByRole('heading', { name: /^Week 12 —/ }).closest('li')!
+  await waitFor(() => expect(week).toHaveFocus())
+  expect(jump).toHaveAttribute('aria-current', 'location')
+  fireEvent.click(within(week).getByRole('link', { name: 'Back to week picker' }))
+  await waitFor(() => expect(within(picker).getByRole('heading')).toHaveFocus())
+  expect(jump).not.toHaveAttribute('aria-current')
+})

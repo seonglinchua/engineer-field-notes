@@ -182,29 +182,45 @@ function renderSubjectReference(id: string) {
 }
 
 export function RoadmapPage() {
-  const { hash } = useLocation()
+  const { hash, key } = useLocation()
 
   useEffect(() => {
-    if (!hash) return
-    const frame = requestAnimationFrame(() => {
-      const week = document.getElementById(hash.slice(1))
-      week?.focus()
-    })
+    if (hash !== '#week-picker' && !roadmap.weeks.some(({ number }) => hash === `#week-${number}`)) return
+    const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.focus())
     return () => cancelAnimationFrame(frame)
-  }, [hash])
+  }, [hash, key])
 
   return (
     <>
       <nav aria-label="Breadcrumb" className={styles.breadcrumb}><Link to="/learn">Learn</Link></nav>
       <h1>{roadmap.title}</h1>
-      <p>Use this schedule to prioritize interview practice and revisit weak areas. The weeks guide your preparation. Subject hours estimate focused study, and mastery may take longer.</p>
-      <ol className={styles.cards} role="list">
+      <p>Pick a week, then open a subject to see its lessons and study objectives.</p>
+      <nav className={styles.weekPicker} aria-labelledby="week-picker">
+        <h2 id="week-picker" tabIndex={-1}>Jump to a week</h2>
+        <ol role="list">
+          {roadmap.weeks.map(({ number }) => {
+            const target = `#week-${number}`
+            return (
+              <li key={number}>
+                <Link className={controls.button} to={{ hash: target }}
+                  aria-label={`Jump to week ${number}`}
+                  aria-current={hash === target ? 'location' : undefined}>
+                  {number}
+                </Link>
+              </li>
+            )
+          })}
+        </ol>
+      </nav>
+      <ol className={`${styles.cards} ${styles.roadmapCards}`} role="list">
         {roadmap.weeks.map((week) => (
-          <li key={week.number} className={styles.card} id={`week-${week.number}`} tabIndex={-1}>
+          <li key={week.number} className={styles.card} id={`week-${week.number}`}
+            data-selected={hash === `#week-${week.number}`} tabIndex={-1}>
             <h2>Week {week.number} — {week.title}</h2>
             <ul className={styles.items}>
               {week.subjectIds.map((id) => <li key={id}>{renderSubjectReference(id)}</li>)}
             </ul>
+            <Link className={styles.returnToWeeks} to={{ hash: '#week-picker' }}>Back to week picker</Link>
           </li>
         ))}
       </ol>
