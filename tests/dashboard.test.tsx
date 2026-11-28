@@ -27,6 +27,8 @@ it('renders all six sections without implying progress, mastery, or an active we
   expect(screen.queryByText('Current roadmap week')).toBeNull()
   expect(screen.getAllByText('Not tracked')).toHaveLength(2)
   expect(screen.getAllByText('0', { exact: true })).toHaveLength(2)
+  expect(screen.getByRole('progressbar', { name: 'Overall lesson progress' })).toHaveAttribute('value', '0')
+  expect(screen.getByRole('progressbar', { name: 'Overall lesson progress' })).toHaveAttribute('max', String(lessons.length))
   const mastery = within(screen.getByRole('region', { name: 'Engineering mastery' }))
   for (const domain of domains) {
     expect(mastery.getByRole('link', { name: domain.title })).toHaveAttribute('href', `/learn/domains/${domain.id}`)

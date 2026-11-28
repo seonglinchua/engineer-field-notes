@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Link } from 'react-router'
@@ -7,6 +8,7 @@ import { lessons } from '../../content/lessons'
 import { lessonProgressPrefix, readLearningCounts } from '../../lib/lessonProgress'
 import { lessonUrl } from '../learning/lesson/LessonComponents'
 import { localDate, selectMission, selectPreparation, selectWeekSubjects } from './dashboardSelectors'
+import controls from '../../components/ui/Controls.module.css'
 import styles from './DashboardPage.module.css'
 
 const startDateKey = 'engineer-field-notes.preparation-start'
@@ -81,11 +83,11 @@ function PreparationOverview({ preparation, today, onSave }: {
         <label htmlFor="preparation-start">Preparation start date</label>
         <div>
           <input id="preparation-start" type="date" required value={date} onChange={(event) => setDate(event.target.value)} />
-          <button type="submit">Save start date</button>
+          <button className={controls.button} type="submit">Save start date</button>
         </div>
         <div role="status">{feedback}</div>
       </form>
-      <p><Link to="/learn/roadmap">View the full roadmap</Link></p>
+      <p><Link className={controls.button} to="/learn/roadmap">View the full roadmap</Link></p>
     </DashboardSection>
   )
 }
@@ -99,17 +101,19 @@ function TodaysMission({ mission, hasActiveWeek }: {
       <div className={styles.mission}>
         {mission && duration ? (
           <>
-            <span className={styles.status}>Available now</span>
+            <span className={controls.badge}>Available now</span>
             <h3>{mission.lesson.title}</h3>
             <p>{mission.subject.title} · {duration.min === duration.max ? duration.min : `${duration.min}–${duration.max}`} minutes</p>
             {hasActiveWeek && !mission.matchesCurrentWeek && (
               <p>No published lesson matches this week’s topics. This recommendation is from the wider curriculum.</p>
             )}
+            <p><Link className={`${controls.button} ${controls.primary}`} to={lessonUrl(mission.lesson)}>
+              Open lesson <ArrowRight size={16} aria-hidden="true" />
+            </Link></p>
             <h4>Learning objectives</h4>
             <ul className={styles.items}>
               {mission.lesson.objectives.map(({ id, statement }) => <li key={id}>{statement}</li>)}
             </ul>
-            <Link className={styles.action} to={lessonUrl(mission.lesson)}>Open lesson</Link>
           </>
         ) : (
           <>
@@ -143,6 +147,7 @@ function LearningProgress() {
     return () => window.removeEventListener('storage', onStorage)
   }, [])
 
+  const publishedCount = lessons.filter(({ status }) => status === 'published').length
   const metrics = [
     { label: 'Subjects Started', value: counts?.subjectsStarted },
     { label: 'Lessons Completed', value: counts?.lessonsCompleted },
@@ -152,6 +157,13 @@ function LearningProgress() {
   return (
     <DashboardSection id="progress" title="Learning progress">
       <StatusCards entries={metrics.map(({ label, value }) => ({ id: label, label, status: value === undefined ? 'Not tracked' : String(value) }))} />
+      {counts && publishedCount > 0 && (
+        <div className={styles.progressSummary}>
+          <label htmlFor="overall-lesson-progress">Overall lesson progress</label>
+          <span>{counts.lessonsCompleted} / {publishedCount}</span>
+          <progress id="overall-lesson-progress" value={counts.lessonsCompleted} max={publishedCount} />
+        </div>
+      )}
     </DashboardSection>
   )
 }

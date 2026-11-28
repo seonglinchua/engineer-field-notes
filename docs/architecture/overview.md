@@ -44,10 +44,12 @@ The catalog includes an introductory lesson for every curriculum subject. The su
 
 Every published lesson includes at least one captioned visual. Lesson data can supply ordered timeline steps, a flowchart, labeled comparison panels, or a local illustration with alt text and intrinsic dimensions. Keep the description in the lesson data and explain the relationships in words so color and artwork are optional for understanding.
 
-The shell's theme toggle applies a root theme attribute. Both e-ink palettes use the existing semantic color tokens, including tokens for links and focus. The toggle reads the browser color preference when no explicit choice is saved and keeps the selected palette for the current visit if storage is unavailable.
+The shell's theme toggle applies a root theme attribute. Both grayscale e-ink palettes use shared semantic color tokens, including tokens for links and focus. The toggle reads the browser color preference when no explicit choice is saved and keeps the selected palette for the current visit if storage is unavailable.
 
 ## Hosting and routing
 
 The standard build uses browser-history routing. The GitHub Pages workflow tests the app, then builds in Pages mode with the repository URL prefix as the asset base. Pages mode uses hash routing, so the static host serves the project entry point when a lesson link is opened or refreshed. Lesson section links use React Router to preserve the section fragment inside the application route. The skip link focuses the main landmark without changing the URL.
 
 Below 40rem, the primary navigation opens from a labeled Menu button and closes when a link is selected or Escape is pressed. Links are always visible in a single row from 40rem and in a sidebar from 48rem. The sidebar navigation stays available while long lessons scroll. Links keep a 44 CSS pixel minimum height, and route changes preserve the app's keyboard focus behavior.
+
+Dashboard and Learn use shared button and status styles. The app serves Latin subsets of Source Serif 4, Inter, and JetBrains Mono locally and uses Lucide outline icons alongside navigation labels. Lesson cards show browser-local state for each current lesson version. The overall progress indicator divides tracked completions by the published lesson count.

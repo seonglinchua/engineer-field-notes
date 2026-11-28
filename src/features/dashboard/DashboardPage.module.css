@@ -30,9 +30,10 @@
   color: var(--color-muted);
 }
 
-.cards > div, .mission {
+.cards > div, .mission, .progressSummary {
   padding: var(--space-md);
   border: var(--border-thin);
+  border-radius: var(--radius-control);
 }
 
 .mission {
@@ -43,12 +44,6 @@
 
 .mission > :first-child { margin-block-start: 0; }
 
-.status {
-  color: var(--color-accent);
-  font-size: var(--font-small);
-  font-weight: 650;
-}
-
 .items, .roadmap {
   padding-inline-start: var(--space-lg);
   margin-block-start: var(--space-sm);
@@ -56,15 +51,6 @@
 
 .items li + li, .roadmap li + li { margin-block-start: var(--space-xs); }
 .roadmap li { break-inside: avoid; }
-
-.action {
-  display: inline-flex;
-  min-block-size: 2.75rem;
-  align-items: center;
-  padding: var(--space-xs) var(--space-sm);
-  border: 1px solid var(--color-accent);
-  font-weight: 650;
-}
 
 .dateForm { margin-block-start: var(--space-md); }
 .dateForm label { display: block; margin-block-end: var(--space-xs); font-weight: 650; }
@@ -76,17 +62,16 @@
   gap: var(--space-sm);
 }
 
-.dateForm input, .dateForm button {
+.dateForm input {
   max-inline-size: 100%;
   min-block-size: 2.75rem;
   padding: var(--space-xs) var(--space-sm);
   border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
   color: var(--color-ink);
   background: var(--color-paper);
   font: inherit;
 }
-
-.dateForm button { cursor: pointer; }
 
 .dateForm [role='status']:not(:empty) {
   margin-block-start: var(--space-xs);
@@ -97,3 +82,15 @@
   .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
   .roadmap { columns: 2; column-gap: var(--space-xl); }
 }
+
+.progressSummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-sm);
+  margin-block-start: var(--space-sm);
+  font-size: var(--font-small);
+}
+
+.progressSummary label { font-weight: 650; }
+.progressSummary progress { inline-size: 100%; accent-color: var(--color-ink); }

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230">
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 8 4 0 8Z" fill="#3d5548"/>
+      <path d="M0 0 8 4 0 8Z" fill="#404040"/>
     </marker>
   </defs>
-  <rect width="560" height="230" fill="#f5f3eb"/>
-  <g fill="none" stroke="#797970" stroke-width="1.5">
+  <rect width="560" height="230" fill="#f5f5f5"/>
+  <g fill="none" stroke="#737373" stroke-width="1.5">
     <path d="M280 20v190"/>
     <rect x="24" y="78" width="100" height="46"/>
     <rect x="156" y="78" width="100" height="46"/>
@@ -13,12 +13,12 @@
     <rect x="436" y="78" width="100" height="46"/>
     <rect x="355" y="159" width="130" height="46"/>
   </g>
-  <g fill="none" stroke="#3d5548" stroke-width="2" marker-end="url(#arrow)">
+  <g fill="none" stroke="#404040" stroke-width="2" marker-end="url(#arrow)">
     <path d="M126 101h26"/>
     <path d="M354 125v15h40v17"/>
     <path d="M486 125v15h-40v17"/>
   </g>
-  <g fill="#22231f" text-anchor="middle">
+  <g fill="#171717" text-anchor="middle">
     <g font-family="Georgia, serif" font-size="23">
       <text x="140" y="45">Value copying</text>
       <text x="420" y="45">Reference copying</text>

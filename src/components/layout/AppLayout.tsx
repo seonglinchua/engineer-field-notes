@@ -1,3 +1,4 @@
+import { BookOpen, CodeXml, House, MessageSquare, RotateCw, SquarePen } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { matchPath, NavLink, useLocation, useNavigationType } from 'react-router'
@@ -5,12 +6,12 @@ import { ThemeToggle } from './ThemeToggle'
 import styles from './AppLayout.module.css'
 
 const navigation = [
-  { to: '/', label: 'Dashboard' },
-  { to: '/learn', label: 'Learn' },
-  { to: '/practice', label: 'Practice' },
-  { to: '/review', label: 'Review' },
-  { to: '/interview', label: 'Interview' },
-  { to: '/journal', label: 'Journal' },
+  { to: '/', label: 'Dashboard', icon: House },
+  { to: '/learn', label: 'Learn', icon: BookOpen },
+  { to: '/practice', label: 'Practice', icon: CodeXml },
+  { to: '/review', label: 'Review', icon: RotateCw },
+  { to: '/interview', label: 'Interview', icon: MessageSquare },
+  { to: '/journal', label: 'Journal', icon: SquarePen },
 ]
 
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -42,7 +43,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       }}>Skip to main content</a>
       <header className={styles.header}>
         <span className={styles.brand}>
-          <img src={`${import.meta.env.BASE_URL}field-notebook.svg`} alt="" width="24" height="24" />
+          <BookOpen aria-hidden="true" strokeWidth={1.6} />
           Engineer Field Notes
         </span>
         <div className={styles.headerTools}>
@@ -70,13 +71,16 @@ export function AppLayout({ children }: { children: ReactNode }) {
         </div>
         <nav id="primary-navigation" className={styles.primaryNav} aria-label="Primary" data-open={isMenuOpen}>
           <ul className={styles.links} role="list">
-            {navigation.map(({ to, label }) => (
+            {navigation.map(({ to, label, icon: Icon }) => (
               <li key={to}>
                 <NavLink to={to} end={to !== '/learn'} onClick={(event) => {
                   if (!isMenuOpen || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
                   setOpenLocation(null)
                   if (to === pathname) menuButton.current?.focus()
-                }}>{label}</NavLink>
+                }}>
+                  <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+                  {label}
+                </NavLink>
               </li>
             ))}
           </ul>

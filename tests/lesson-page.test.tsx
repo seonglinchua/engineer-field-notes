@@ -13,7 +13,7 @@ function open(path = lessonPath) {
 
 it('opens the published lesson from its subject and renders every section', async () => {
   open(subjectPath)
-  fireEvent.click(screen.getByRole('link', { name: lessonTitle }))
+  fireEvent.click(screen.getByRole('link', { name: `Open lesson ${lessonTitle}` }))
   expect(await screen.findByRole('heading', { level: 1, name: lessonTitle })).toBeVisible()
   expect(screen.getByText('Foundational · 45–60 minutes')).toBeVisible()
   const contents = within(screen.getByRole('navigation', { name: 'On this page' }))

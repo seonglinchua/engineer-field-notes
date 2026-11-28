@@ -25,6 +25,15 @@ function read(lesson: LessonIdentity): ProgressRecord | null {
   return { firstOpenedAt: record.firstOpenedAt, completedAt: record.completedAt }
 }
 
+export function readLessonStatus(lesson: LessonIdentity) {
+  try {
+    const record = read(lesson)
+    return record?.completedAt ? 'Completed' : record ? 'In progress' : 'Not started'
+  } catch {
+    return 'Progress unavailable'
+  }
+}
+
 export function saveLessonProgress(lesson: LessonIdentity, complete = false, now = new Date()): SaveResult {
   try {
     const existing = read(lesson)

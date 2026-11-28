@@ -4,7 +4,7 @@ Engineer Field Notes helps an experienced C# and .NET engineer prepare for senio
 
 ## Foundation
 
-The dashboard introduces the preparation program. Primary navigation reaches Dashboard, Learn, Practice, Review, Interview, and Journal on desktop and mobile. Each section has a descriptive heading and unknown URLs offer a link back to Dashboard. The shell uses semantic landmarks, keyboard-visible focus, and a skip link within a warm paper and muted green design.
+The dashboard introduces the preparation program. Primary navigation reaches Dashboard, Learn, Practice, Review, Interview, and Journal on desktop and mobile. Each section has a descriptive heading and unknown URLs offer a link back to Dashboard. The shell uses semantic landmarks, keyboard-visible focus, and a skip link within a monochrome e-ink design.
 
 ## Future roadmap
 

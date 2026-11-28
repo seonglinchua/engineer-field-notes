@@ -1,3 +1,4 @@
+import { ArrowRight, Circle, CircleCheck, CircleDashed, Clock } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { domains } from '../../content/curriculum/domains'
@@ -5,6 +6,8 @@ import { learningLevels } from '../../content/curriculum/learningLevels'
 import { roadmap } from '../../content/curriculum/roadmap'
 import { subjects } from '../../content/curriculum/subjects'
 import { getPublishedLessons, lessons } from '../../content/lessons'
+import { readLessonStatus } from '../../lib/lessonProgress'
+import controls from '../../components/ui/Controls.module.css'
 import { lessonUrl } from './lesson/LessonComponents'
 import type { EngineeringSubject } from '../../types/curriculum'
 import styles from './LearnPage.module.css'
@@ -118,13 +121,21 @@ export function SubjectPage() {
           <ul className={styles.cards} role="list">
             {publishedLessons.map((lesson) => {
               const { min, max } = lesson.durationMinutes
+              const status = readLessonStatus(lesson)
+              const StatusIcon = status === 'Completed' ? CircleCheck : status === 'In progress' ? CircleDashed : Circle
               return (
-                <li className={styles.card} key={lesson.id}>
-                  <h3><Link to={lessonUrl(lesson)}>{lesson.title}</Link></h3>
+                <li className={`${styles.card} ${styles.lessonCard}`} key={lesson.id}>
+                  <span className={controls.badge}><StatusIcon size={14} aria-hidden="true" />{status}</span>
+                  <h3 id={`lesson-${lesson.id}`}>{lesson.title}</h3>
                   <p>{lesson.summary}</p>
-                  <p className={styles.meta}>
+                  <p className={styles.lessonMeta}>
+                    <Clock size={15} aria-hidden="true" />
                     {lesson.difficulty} · {min === max ? min : `${min}–${max}`} minutes
                   </p>
+                  <Link className={controls.button} to={lessonUrl(lesson)} aria-labelledby={`open-${lesson.id} lesson-${lesson.id}`}>
+                    <span id={`open-${lesson.id}`}>Open lesson</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
                 </li>
               )
             })}

@@ -85,7 +85,7 @@ it('browses a domain, opens a subject, and follows a roadmap reference', async (
   expect(main.getByRole('link', { name: 'Object-Oriented Programming' })).toHaveAttribute(
     'href', '/learn/subjects/oop',
   )
-  expect(main.getByRole('link', { name: 'Deferred LINQ Execution and Materialization' })).toBeVisible()
+  expect(main.getByRole('link', { name: 'Open lesson Deferred LINQ Execution and Materialization' })).toBeVisible()
   expect(main.getByRole('link', { name: 'Week 2' })).toHaveAttribute('href', '/learn/roadmap#week-2')
 
   fireEvent.click(main.getByRole('link', { name: 'Week 2' }))
