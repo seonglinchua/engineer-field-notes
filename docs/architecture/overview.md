@@ -45,3 +45,7 @@ The catalog includes an introductory lesson for every curriculum subject. The su
 Every published lesson includes at least one captioned visual. Lesson data can supply ordered timeline steps, a flowchart, labeled comparison panels, or a local illustration with alt text and intrinsic dimensions. Keep the description in the lesson data and explain the relationships in words so color and artwork are optional for understanding.
 
 The shell's theme toggle applies a root theme attribute. Both e-ink palettes use the existing semantic color tokens, including tokens for links and focus. The toggle reads the browser color preference when no explicit choice is saved and keeps the selected palette for the current visit if storage is unavailable.
+
+## Hosting and routing
+
+The standard build uses browser-history routing. The GitHub Pages workflow tests the app, then builds in Pages mode with the repository URL prefix as the asset base. Pages mode uses hash routing, so the static host serves the project entry point when a lesson link is opened or refreshed. Lesson section links use React Router to preserve the section fragment inside the application route. The skip link focuses the main landmark without changing the URL.

@@ -21,7 +21,7 @@ it('opens the published lesson from its subject and renders every section', asyn
   expect(entries).toHaveLength(13)
   for (const entry of entries) {
     const heading = screen.getByRole('heading', { level: 2, name: entry.textContent ?? '' })
-    expect(entry).toHaveAttribute('href', `#${heading.id}`)
+    expect(entry.getAttribute('href')?.endsWith(`#${heading.id}`)).toBe(true)
   }
   const illustration = within(screen.getByRole('figure', { name: 'What gets copied?' }))
   expect(illustration.getByRole('img', { name: /pointing to the same Counter A/ })).toBeVisible()

@@ -26,7 +26,7 @@ export function LessonNavigation({ entries }: { entries: readonly { id: string; 
   return (
     <nav aria-label="On this page" className={styles.contents}>
       <h2>On this page</h2>
-      <ol>{entries.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}</ol>
+      <ol>{entries.map(({ id, title }) => <li key={id}><Link to={{ hash: `#${id}` }}>{title}</Link></li>)}</ol>
     </nav>
   )
 }

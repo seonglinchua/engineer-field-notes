@@ -1,4 +1,4 @@
-import { createBrowserRouter, Link } from 'react-router'
+import { createBrowserRouter, createHashRouter, Link } from 'react-router'
 import type { RouteObject } from 'react-router'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
 import { DomainPage, LearnPage, RoadmapPage, SubjectPage } from '../features/learning/LearnPage'
@@ -39,5 +39,6 @@ export const routes: RouteObject[] = [
 ]
 
 export function createAppRouter() {
-  return createBrowserRouter(routes)
+  if (import.meta.env.MODE === 'pages') return createHashRouter(routes)
+  return createBrowserRouter(routes, { basename: import.meta.env.BASE_URL })
 }

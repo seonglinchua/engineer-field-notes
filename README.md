@@ -65,4 +65,13 @@ Follow [AGENTS.md](AGENTS.md) for repository conventions. For lesson changes, us
 
 Run `npm run build` and serve `dist/` over HTTPS. For root deployments, configure the host to serve `index.html` for client routes such as `/learn/subjects/programming`, while serving build assets directly. Verify that a lesson URL opens directly and survives refresh.
 
-GitHub Pages setup is pending. Before deploying under a repository subpath, configure the Vite asset base and align the router with the deployment path. The deployment also needs a strategy for direct navigation to client routes.
+The [GitHub Pages workflow](.github/workflows/deploy-pages.yml) runs on pushes to `main` and can be started manually from Actions. It runs the tests, builds under the repository’s URL prefix, and publishes `dist/`. The Pages build uses hash routing so direct lesson links and refreshes work on a static host. The project site is [Engineer Field Notes on GitHub Pages](https://seonglinchua.github.io/engineer-field-notes/).
+
+To preview the Pages build locally, run:
+
+```sh
+npm run build -- --mode pages --base /engineer-field-notes/
+npx vite preview --mode pages --base /engineer-field-notes/
+```
+
+Open the preview URL with the `/engineer-field-notes/` path. Reload a lesson and follow a roadmap week or lesson section link to verify routing.

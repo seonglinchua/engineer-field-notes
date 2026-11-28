@@ -32,7 +32,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className={styles.shell}>
-      <a className={styles.skipLink} href="#main-content">Skip to main content</a>
+      <a className={styles.skipLink} href="#main-content" onClick={(event) => {
+        event.preventDefault()
+        main.current?.focus()
+      }}>Skip to main content</a>
       <header className={styles.header}>
         <span className={styles.brand}>
           <img src={`${import.meta.env.BASE_URL}field-notebook.svg`} alt="" width="24" height="24" />
