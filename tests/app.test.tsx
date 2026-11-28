@@ -20,6 +20,15 @@ it('renders the shell and exposes the Dashboard through accessible landmarks', (
   )
 })
 
+it('moves keyboard focus to main without changing the lesson route', () => {
+  renderApp('/learn/subjects/programming/lessons/value-types-vs-reference-types')
+  const skipLink = screen.getByRole('link', { name: 'Skip to main content' })
+  skipLink.focus()
+  fireEvent.click(skipLink)
+  expect(screen.getByRole('main')).toHaveFocus()
+  expect(screen.getByRole('heading', { level: 1, name: 'Value Types vs Reference Types in C#' })).toBeVisible()
+})
+
 it.each(['Learn', 'Practice', 'Review', 'Interview', 'Journal'])(
   'navigates to %s and moves focus to the new content',
   async (page) => {

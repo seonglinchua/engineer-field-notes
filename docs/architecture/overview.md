@@ -49,3 +49,5 @@ The shell's theme toggle applies a root theme attribute. Both e-ink palettes use
 ## Hosting and routing
 
 The standard build uses browser-history routing. The GitHub Pages workflow tests the app, then builds in Pages mode with the repository URL prefix as the asset base. Pages mode uses hash routing, so the static host serves the project entry point when a lesson link is opened or refreshed. Lesson section links use React Router to preserve the section fragment inside the application route. The skip link focuses the main landmark without changing the URL.
+
+The primary navigation uses a two-row grid on phones, a single row from 40rem, and a sidebar from 48rem. The sidebar navigation stays available while long lessons scroll. Links keep a 44 CSS pixel minimum height, and route changes preserve the app's keyboard focus behavior.

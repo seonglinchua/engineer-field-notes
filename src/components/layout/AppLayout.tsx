@@ -48,7 +48,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       </header>
       <aside className={styles.sidebar}>
         <nav aria-label="Primary">
-          <ul className={styles.links}>
+          <ul className={styles.links} role="list">
             {navigation.map(({ to, label }) => (
               <li key={to}><NavLink to={to} end={to !== '/learn'}>{label}</NavLink></li>
             ))}
